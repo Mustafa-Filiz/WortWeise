@@ -1,8 +1,292 @@
 generator client {
-    provider = "prisma-client"
-    output   = "../src/generated/prisma"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
-    provider = "postgresql"
+  provider = "postgresql"
+}
+
+enum Article {
+  DER
+  DIE
+  DAS
+}
+
+enum PartOfSpeech {
+  NOUN
+  VERB
+  ADJECTIVE
+  ADVERB
+  PRONOUN
+  ARTICLE
+  PREPOSITION
+  CONJUNCTION
+  INTERJECTION
+  NUMERAL
+  OTHER
+}
+
+enum DefinitionSource {
+  DICTIONARY
+  AI
+  COMMUNITY
+}
+
+enum ExampleSource {
+  DICTIONARY
+  AI
+  COMMUNITY
+}
+
+enum ContributionType {
+  WORD
+  TRANSLATION
+  DEFINITION
+  EXAMPLE
+}
+
+enum UserWordStatus {
+  NEW
+  LEARNING
+  MASTERED
+}
+
+enum UserWordAddedVia {
+  MANUAL
+  READING
+  SEARCH
+}
+
+enum ReadingSourceType {
+  WEBPAGE
+  TEXT
+}
+
+model User {
+  id             String   @id @default(uuid()) @db.Uuid
+  email          String   @unique @db.VarChar(320)
+  passwordHash   String   @map("password_hash") @db.VarChar(255)
+  displayName    String?  @map("display_name") @db.VarChar(100)
+  nativeLanguage String   @default("tr") @map("native_language") @db.VarChar(10)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  settings       UserSettings?
+  words          UserWord[]
+  reviewSessions ReviewSession[]
+  collections    WordCollection[]
+  readingSources ReadingSource[]
+  contributions  WordContribution[]
+
+  @@map("users")
+}
+
+model UserSettings {
+  id                  String   @id @default(uuid()) @db.Uuid
+  userId              String   @unique @map("user_id") @db.Uuid
+  learningLanguage    String   @default("de") @map("learning_language") @db.VarChar(10)
+  translationLanguage String   @default("tr") @map("translation_language") @db.VarChar(10)
+  dailyWordGoal       Int      @default(10) @map("daily_word_goal")
+  dailyReviewGoal     Int      @default(20) @map("daily_review_goal")
+  timezone            String   @default("Europe/Berlin") @db.VarChar(64)
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+model Word {
+  id              String       @id @default(uuid()) @db.Uuid
+  language        String       @default("de") @db.VarChar(10)
+  lemma           String       @db.VarChar(255)
+  normalizedLemma String       @map("normalized_lemma") @db.VarChar(255)
+  partOfSpeech    PartOfSpeech @map("part_of_speech")
+  article         Article?
+  pluralForm      String?      @map("plural_form") @db.VarChar(255)
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  translations      WordTranslation[]
+  definitions       Definition[]
+  examples          WordExample[]
+  contributions     WordContribution[]
+  users             UserWord[]
+  collectionItems   WordCollectionItem[]
+  readingEncounters ReadingSourceWord[]
+
+  @@unique([language, normalizedLemma, partOfSpeech])
+  @@index([normalizedLemma])
+  @@map("words")
+}
+
+model WordTranslation {
+  id          String   @id @default(uuid()) @db.Uuid
+  wordId      String   @map("word_id") @db.Uuid
+  language    String   @db.VarChar(10)
+  translation String   @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([wordId, language, translation])
+  @@map("word_translations")
+}
+
+model Definition {
+  id         String           @id @default(uuid()) @db.Uuid
+  wordId     String           @map("word_id") @db.Uuid
+  language   String           @db.VarChar(10)
+  definition String           @db.Text
+  sourceType DefinitionSource @map("source_type")
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@map("definitions")
+}
+
+model WordExample {
+  id              String        @id @default(uuid()) @db.Uuid
+  wordId          String        @map("word_id") @db.Uuid
+  sentence        String        @db.Text
+  translation     String?       @db.Text
+  difficultyLevel String?       @map("difficulty_level") @db.VarChar(10)
+  sourceType      ExampleSource @map("source_type")
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@map("word_examples")
+}
+
+model WordContribution {
+  id               String           @id @default(uuid()) @db.Uuid
+  wordId           String           @map("word_id") @db.Uuid
+  userId           String?          @map("user_id") @db.Uuid
+  contributionType ContributionType @map("contribution_type")
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  word Word  @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([wordId, createdAt])
+  @@index([userId, createdAt])
+  @@map("word_contributions")
+}
+
+model UserWord {
+  id             String           @id @default(uuid()) @db.Uuid
+  userId         String           @map("user_id") @db.Uuid
+  wordId         String           @map("word_id") @db.Uuid
+  status         UserWordStatus   @default(NEW)
+  addedVia       UserWordAddedVia @default(MANUAL) @map("added_via")
+  addedAt        DateTime         @default(now()) @map("added_at") @db.Timestamptz(3)
+  lastReviewedAt DateTime?        @map("last_reviewed_at") @db.Timestamptz(3)
+  nextReviewAt   DateTime?        @map("next_review_at") @db.Timestamptz(3)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word       Word        @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  reviewLogs ReviewLog[]
+
+  @@unique([userId, wordId])
+  @@index([userId, nextReviewAt])
+  @@map("user_words")
+}
+
+model ReviewSession {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  startedAt      DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
+  completedAt    DateTime? @map("completed_at") @db.Timestamptz(3)
+  totalWords     Int       @default(0) @map("total_words")
+  correctAnswers Int       @default(0) @map("correct_answers")
+
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs ReviewLog[]
+
+  @@index([userId, startedAt])
+  @@map("review_sessions")
+}
+
+model ReviewLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  sessionId      String   @map("session_id") @db.Uuid
+  userWordId     String   @map("user_word_id") @db.Uuid
+  answerCorrect  Boolean  @map("answer_correct")
+  responseTimeMs Int?     @map("response_time_ms")
+  reviewedAt     DateTime @default(now()) @map("reviewed_at") @db.Timestamptz(3)
+
+  session  ReviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userWord UserWord      @relation(fields: [userWordId], references: [id], onDelete: Cascade)
+
+  @@index([userWordId, reviewedAt])
+  @@map("review_logs")
+}
+
+model WordCollection {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  name        String   @db.VarChar(100)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user  User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  words WordCollectionItem[]
+
+  @@unique([userId, name])
+  @@map("word_collections")
+}
+
+model WordCollectionItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  collectionId String   @map("collection_id") @db.Uuid
+  wordId       String   @map("word_id") @db.Uuid
+  addedAt      DateTime @default(now()) @map("added_at") @db.Timestamptz(3)
+
+  collection WordCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  word       Word           @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, wordId])
+  @@map("word_collection_items")
+}
+
+model ReadingSource {
+  id          String            @id @default(uuid()) @db.Uuid
+  userId      String            @map("user_id") @db.Uuid
+  sourceType  ReadingSourceType @map("source_type")
+  url         String?           @db.Text
+  title       String?           @db.VarChar(500)
+  language    String?           @db.VarChar(10)
+  contentHash String?           @map("content_hash") @db.VarChar(64)
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  encounters ReadingSourceWord[]
+
+  @@unique([userId, url])
+  @@unique([userId, contentHash])
+  @@index([userId, createdAt])
+  @@map("reading_sources")
+}
+
+model ReadingSourceWord {
+  id              String   @id @default(uuid()) @db.Uuid
+  readingSourceId String   @map("reading_source_id") @db.Uuid
+  wordId          String   @map("word_id") @db.Uuid
+  contextSentence String?  @map("context_sentence") @db.Text
+  selectedText    String   @map("selected_text") @db.VarChar(255)
+  collectedAt     DateTime @default(now()) @map("collected_at") @db.Timestamptz(3)
+
+  readingSource ReadingSource @relation(fields: [readingSourceId], references: [id], onDelete: Cascade)
+  word          Word          @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@index([readingSourceId, collectedAt])
+  @@index([wordId, collectedAt])
+  @@map("reading_source_words")
 }

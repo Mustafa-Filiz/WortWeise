@@ -9,7 +9,81 @@
 * 🟢 You can import this file directly.
 */
 
+export const Article = {
+  DER: 'DER',
+  DIE: 'DIE',
+  DAS: 'DAS'
+} as const
+
+export type Article = (typeof Article)[keyof typeof Article]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const PartOfSpeech = {
+  NOUN: 'NOUN',
+  VERB: 'VERB',
+  ADJECTIVE: 'ADJECTIVE',
+  ADVERB: 'ADVERB',
+  PRONOUN: 'PRONOUN',
+  ARTICLE: 'ARTICLE',
+  PREPOSITION: 'PREPOSITION',
+  CONJUNCTION: 'CONJUNCTION',
+  INTERJECTION: 'INTERJECTION',
+  NUMERAL: 'NUMERAL',
+  OTHER: 'OTHER'
+} as const
+
+export type PartOfSpeech = (typeof PartOfSpeech)[keyof typeof PartOfSpeech]
+
+
+export const DefinitionSource = {
+  DICTIONARY: 'DICTIONARY',
+  AI: 'AI',
+  COMMUNITY: 'COMMUNITY'
+} as const
+
+export type DefinitionSource = (typeof DefinitionSource)[keyof typeof DefinitionSource]
+
+
+export const ExampleSource = {
+  DICTIONARY: 'DICTIONARY',
+  AI: 'AI',
+  COMMUNITY: 'COMMUNITY'
+} as const
+
+export type ExampleSource = (typeof ExampleSource)[keyof typeof ExampleSource]
+
+
+export const ContributionType = {
+  WORD: 'WORD',
+  TRANSLATION: 'TRANSLATION',
+  DEFINITION: 'DEFINITION',
+  EXAMPLE: 'EXAMPLE'
+} as const
+
+export type ContributionType = (typeof ContributionType)[keyof typeof ContributionType]
+
+
+export const UserWordStatus = {
+  NEW: 'NEW',
+  LEARNING: 'LEARNING',
+  MASTERED: 'MASTERED'
+} as const
+
+export type UserWordStatus = (typeof UserWordStatus)[keyof typeof UserWordStatus]
+
+
+export const UserWordAddedVia = {
+  MANUAL: 'MANUAL',
+  READING: 'READING',
+  SEARCH: 'SEARCH'
+} as const
+
+export type UserWordAddedVia = (typeof UserWordAddedVia)[keyof typeof UserWordAddedVia]
+
+
+export const ReadingSourceType = {
+  WEBPAGE: 'WEBPAGE',
+  TEXT: 'TEXT'
+} as const
+
+export type ReadingSourceType = (typeof ReadingSourceType)[keyof typeof ReadingSourceType]

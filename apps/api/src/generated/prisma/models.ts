@@ -8,4 +8,18 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/User.js'
+export type * from './models/UserSettings.js'
+export type * from './models/Word.js'
+export type * from './models/WordTranslation.js'
+export type * from './models/Definition.js'
+export type * from './models/WordExample.js'
+export type * from './models/WordContribution.js'
+export type * from './models/UserWord.js'
+export type * from './models/ReviewSession.js'
+export type * from './models/ReviewLog.js'
+export type * from './models/WordCollection.js'
+export type * from './models/WordCollectionItem.js'
+export type * from './models/ReadingSource.js'
+export type * from './models/ReadingSourceWord.js'
 export type * from './commonInputTypes.js'

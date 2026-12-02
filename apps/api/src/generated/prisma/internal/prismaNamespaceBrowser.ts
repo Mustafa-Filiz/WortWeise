@@ -51,7 +51,20 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  User: 'User',
+  UserSettings: 'UserSettings',
+  Word: 'Word',
+  WordTranslation: 'WordTranslation',
+  Definition: 'Definition',
+  WordExample: 'WordExample',
+  WordContribution: 'WordContribution',
+  UserWord: 'UserWord',
+  ReviewSession: 'ReviewSession',
+  ReviewLog: 'ReviewLog',
+  WordCollection: 'WordCollection',
+  WordCollectionItem: 'WordCollectionItem',
+  ReadingSource: 'ReadingSource',
+  ReadingSourceWord: 'ReadingSourceWord'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +81,206 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  displayName: 'displayName',
+  nativeLanguage: 'nativeLanguage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const UserSettingsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  learningLanguage: 'learningLanguage',
+  translationLanguage: 'translationLanguage',
+  dailyWordGoal: 'dailyWordGoal',
+  dailyReviewGoal: 'dailyReviewGoal',
+  timezone: 'timezone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserSettingsScalarFieldEnum = (typeof UserSettingsScalarFieldEnum)[keyof typeof UserSettingsScalarFieldEnum]
+
+
+export const WordScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  lemma: 'lemma',
+  normalizedLemma: 'normalizedLemma',
+  partOfSpeech: 'partOfSpeech',
+  article: 'article',
+  pluralForm: 'pluralForm',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WordScalarFieldEnum = (typeof WordScalarFieldEnum)[keyof typeof WordScalarFieldEnum]
+
+
+export const WordTranslationScalarFieldEnum = {
+  id: 'id',
+  wordId: 'wordId',
+  language: 'language',
+  translation: 'translation',
+  createdAt: 'createdAt'
+} as const
+
+export type WordTranslationScalarFieldEnum = (typeof WordTranslationScalarFieldEnum)[keyof typeof WordTranslationScalarFieldEnum]
+
+
+export const DefinitionScalarFieldEnum = {
+  id: 'id',
+  wordId: 'wordId',
+  language: 'language',
+  definition: 'definition',
+  sourceType: 'sourceType',
+  createdAt: 'createdAt'
+} as const
+
+export type DefinitionScalarFieldEnum = (typeof DefinitionScalarFieldEnum)[keyof typeof DefinitionScalarFieldEnum]
+
+
+export const WordExampleScalarFieldEnum = {
+  id: 'id',
+  wordId: 'wordId',
+  sentence: 'sentence',
+  translation: 'translation',
+  difficultyLevel: 'difficultyLevel',
+  sourceType: 'sourceType',
+  createdAt: 'createdAt'
+} as const
+
+export type WordExampleScalarFieldEnum = (typeof WordExampleScalarFieldEnum)[keyof typeof WordExampleScalarFieldEnum]
+
+
+export const WordContributionScalarFieldEnum = {
+  id: 'id',
+  wordId: 'wordId',
+  userId: 'userId',
+  contributionType: 'contributionType',
+  createdAt: 'createdAt'
+} as const
+
+export type WordContributionScalarFieldEnum = (typeof WordContributionScalarFieldEnum)[keyof typeof WordContributionScalarFieldEnum]
+
+
+export const UserWordScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  wordId: 'wordId',
+  status: 'status',
+  addedVia: 'addedVia',
+  addedAt: 'addedAt',
+  lastReviewedAt: 'lastReviewedAt',
+  nextReviewAt: 'nextReviewAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserWordScalarFieldEnum = (typeof UserWordScalarFieldEnum)[keyof typeof UserWordScalarFieldEnum]
+
+
+export const ReviewSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  totalWords: 'totalWords',
+  correctAnswers: 'correctAnswers'
+} as const
+
+export type ReviewSessionScalarFieldEnum = (typeof ReviewSessionScalarFieldEnum)[keyof typeof ReviewSessionScalarFieldEnum]
+
+
+export const ReviewLogScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  userWordId: 'userWordId',
+  answerCorrect: 'answerCorrect',
+  responseTimeMs: 'responseTimeMs',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type ReviewLogScalarFieldEnum = (typeof ReviewLogScalarFieldEnum)[keyof typeof ReviewLogScalarFieldEnum]
+
+
+export const WordCollectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WordCollectionScalarFieldEnum = (typeof WordCollectionScalarFieldEnum)[keyof typeof WordCollectionScalarFieldEnum]
+
+
+export const WordCollectionItemScalarFieldEnum = {
+  id: 'id',
+  collectionId: 'collectionId',
+  wordId: 'wordId',
+  addedAt: 'addedAt'
+} as const
+
+export type WordCollectionItemScalarFieldEnum = (typeof WordCollectionItemScalarFieldEnum)[keyof typeof WordCollectionItemScalarFieldEnum]
+
+
+export const ReadingSourceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sourceType: 'sourceType',
+  url: 'url',
+  title: 'title',
+  language: 'language',
+  contentHash: 'contentHash',
+  createdAt: 'createdAt'
+} as const
+
+export type ReadingSourceScalarFieldEnum = (typeof ReadingSourceScalarFieldEnum)[keyof typeof ReadingSourceScalarFieldEnum]
+
+
+export const ReadingSourceWordScalarFieldEnum = {
+  id: 'id',
+  readingSourceId: 'readingSourceId',
+  wordId: 'wordId',
+  contextSentence: 'contextSentence',
+  selectedText: 'selectedText',
+  collectedAt: 'collectedAt'
+} as const
+
+export type ReadingSourceWordScalarFieldEnum = (typeof ReadingSourceWordScalarFieldEnum)[keyof typeof ReadingSourceWordScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

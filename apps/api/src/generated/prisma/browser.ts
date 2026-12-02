@@ -17,4 +17,73 @@ import * as Prisma from './internal/prismaNamespaceBrowser.js'
 export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
-
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model UserSettings
+ * 
+ */
+export type UserSettings = Prisma.UserSettingsModel
+/**
+ * Model Word
+ * 
+ */
+export type Word = Prisma.WordModel
+/**
+ * Model WordTranslation
+ * 
+ */
+export type WordTranslation = Prisma.WordTranslationModel
+/**
+ * Model Definition
+ * 
+ */
+export type Definition = Prisma.DefinitionModel
+/**
+ * Model WordExample
+ * 
+ */
+export type WordExample = Prisma.WordExampleModel
+/**
+ * Model WordContribution
+ * 
+ */
+export type WordContribution = Prisma.WordContributionModel
+/**
+ * Model UserWord
+ * 
+ */
+export type UserWord = Prisma.UserWordModel
+/**
+ * Model ReviewSession
+ * 
+ */
+export type ReviewSession = Prisma.ReviewSessionModel
+/**
+ * Model ReviewLog
+ * 
+ */
+export type ReviewLog = Prisma.ReviewLogModel
+/**
+ * Model WordCollection
+ * 
+ */
+export type WordCollection = Prisma.WordCollectionModel
+/**
+ * Model WordCollectionItem
+ * 
+ */
+export type WordCollectionItem = Prisma.WordCollectionItemModel
+/**
+ * Model ReadingSource
+ * 
+ */
+export type ReadingSource = Prisma.ReadingSourceModel
+/**
+ * Model ReadingSourceWord
+ * 
+ */
+export type ReadingSourceWord = Prisma.ReadingSourceWordModel
