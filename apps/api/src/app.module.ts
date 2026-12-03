@@ -8,6 +8,7 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter.
 import { AppLogger } from './common/logger/app-logger.service.js';
 import { getEnvFilePath, validateEnv } from './config/env.validation.js';
 import { PrismaModule } from './database/prisma.module.js';
+import { WordsModule } from './words/words.module.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { PrismaModule } from './database/prisma.module.js';
     }),
     HealthModule,
     PrismaModule,
+    WordsModule,
   ],
   controllers: [AppController],
   providers: [
