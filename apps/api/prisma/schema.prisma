@@ -66,20 +66,70 @@ enum ReadingSourceType {
 model User {
   id             String   @id @default(uuid()) @db.Uuid
   email          String   @unique @db.VarChar(320)
-  passwordHash   String   @map("password_hash") @db.VarChar(255)
+  passwordHash   String?  @map("password_hash") @db.VarChar(255)
   displayName    String?  @map("display_name") @db.VarChar(100)
   nativeLanguage String   @default("tr") @map("native_language") @db.VarChar(10)
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  settings       UserSettings?
-  words          UserWord[]
-  reviewSessions ReviewSession[]
-  collections    WordCollection[]
-  readingSources ReadingSource[]
-  contributions  WordContribution[]
+  settings         UserSettings?
+  words            UserWord[]
+  reviewSessions   ReviewSession[]
+  collections      WordCollection[]
+  readingSources   ReadingSource[]
+  contributions    WordContribution[]
+  identities       UserIdentity[]
+  sessions         AuthSession[]
+  linkedOidcLogins AuthOidcLogin[]
 
   @@map("users")
+}
+
+model UserIdentity {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  provider  String   @db.VarChar(50)
+  subject   String   @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@unique([userId, provider])
+  @@map("user_identities")
+}
+
+model AuthSession {
+  id           String   @id @db.VarChar(64)
+  userId       String   @map("user_id") @db.Uuid
+  createdAt    DateTime @map("created_at") @db.Timestamptz(3)
+  expiresAt    DateTime @map("expires_at") @db.Timestamptz(3)
+  lastActiveAt DateTime @map("last_active_at") @db.Timestamptz(3)
+  mfa          String?  @db.VarChar(16)
+  metadata     Json?    @db.JsonB
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}
+
+model AuthOidcLogin {
+  state         String   @id @db.VarChar(128)
+  provider      String   @db.VarChar(50)
+  codeVerifier  String   @map("code_verifier") @db.VarChar(255)
+  nonce         String?  @db.VarChar(255)
+  redirectTo    String?  @map("redirect_to") @db.Text
+  linkUserId    String?  @map("link_user_id") @db.Uuid
+  linkSessionId String?  @map("link_session_id") @db.VarChar(64)
+  createdAt     DateTime @map("created_at") @db.Timestamptz(3)
+  expiresAt     DateTime @map("expires_at") @db.Timestamptz(3)
+
+  linkUser User? @relation(fields: [linkUserId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("auth_oidc_logins")
 }
 
 model UserSettings {

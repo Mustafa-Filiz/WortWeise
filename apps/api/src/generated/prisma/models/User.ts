@@ -162,7 +162,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type UserGroupByOutputType = {
   id: string
   email: string
-  passwordHash: string
+  passwordHash: string | null
   displayName: string | null
   nativeLanguage: string
   createdAt: Date
@@ -193,7 +193,7 @@ export type UserWhereInput = {
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.UuidFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
-  passwordHash?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   displayName?: Prisma.StringNullableFilter<"User"> | string | null
   nativeLanguage?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -204,12 +204,15 @@ export type UserWhereInput = {
   collections?: Prisma.WordCollectionListRelationFilter
   readingSources?: Prisma.ReadingSourceListRelationFilter
   contributions?: Prisma.WordContributionListRelationFilter
+  identities?: Prisma.UserIdentityListRelationFilter
+  sessions?: Prisma.AuthSessionListRelationFilter
+  linkedOidcLogins?: Prisma.AuthOidcLoginListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   nativeLanguage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -220,6 +223,9 @@ export type UserOrderByWithRelationInput = {
   collections?: Prisma.WordCollectionOrderByRelationAggregateInput
   readingSources?: Prisma.ReadingSourceOrderByRelationAggregateInput
   contributions?: Prisma.WordContributionOrderByRelationAggregateInput
+  identities?: Prisma.UserIdentityOrderByRelationAggregateInput
+  sessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -228,7 +234,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  passwordHash?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   displayName?: Prisma.StringNullableFilter<"User"> | string | null
   nativeLanguage?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -239,12 +245,15 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   collections?: Prisma.WordCollectionListRelationFilter
   readingSources?: Prisma.ReadingSourceListRelationFilter
   contributions?: Prisma.WordContributionListRelationFilter
+  identities?: Prisma.UserIdentityListRelationFilter
+  sessions?: Prisma.AuthSessionListRelationFilter
+  linkedOidcLogins?: Prisma.AuthOidcLoginListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   nativeLanguage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -260,7 +269,7 @@ export type UserScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
-  passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   displayName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   nativeLanguage?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -270,7 +279,7 @@ export type UserScalarWhereWithAggregatesInput = {
 export type UserCreateInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -281,12 +290,15 @@ export type UserCreateInput = {
   collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUncheckedCreateInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -297,12 +309,15 @@ export type UserUncheckedCreateInput = {
   collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -313,12 +328,15 @@ export type UserUpdateInput = {
   collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -329,12 +347,15 @@ export type UserUncheckedUpdateInput = {
   collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserCreateManyInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -344,7 +365,7 @@ export type UserCreateManyInput = {
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -354,7 +375,7 @@ export type UserUpdateManyMutationInput = {
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +432,50 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutIdentitiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentitiesInput, Prisma.UserUncheckedCreateWithoutIdentitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIdentitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentitiesInput, Prisma.UserUncheckedCreateWithoutIdentitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentitiesInput
+  upsert?: Prisma.UserUpsertWithoutIdentitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdentitiesInput, Prisma.UserUpdateWithoutIdentitiesInput>, Prisma.UserUncheckedUpdateWithoutIdentitiesInput>
+}
+
+export type UserCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.UserUpsertWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
+export type UserCreateNestedOneWithoutLinkedOidcLoginsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLinkedOidcLoginsInput, Prisma.UserUncheckedCreateWithoutLinkedOidcLoginsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLinkedOidcLoginsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutLinkedOidcLoginsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLinkedOidcLoginsInput, Prisma.UserUncheckedCreateWithoutLinkedOidcLoginsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLinkedOidcLoginsInput
+  upsert?: Prisma.UserUpsertWithoutLinkedOidcLoginsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLinkedOidcLoginsInput, Prisma.UserUpdateWithoutLinkedOidcLoginsInput>, Prisma.UserUncheckedUpdateWithoutLinkedOidcLoginsInput>
 }
 
 export type UserCreateNestedOneWithoutSettingsInput = {
@@ -499,10 +564,274 @@ export type UserUpdateOneRequiredWithoutReadingSourcesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReadingSourcesInput, Prisma.UserUpdateWithoutReadingSourcesInput>, Prisma.UserUncheckedUpdateWithoutReadingSourcesInput>
 }
 
+export type UserCreateWithoutIdentitiesInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  nativeLanguage?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  settings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  words?: Prisma.UserWordCreateNestedManyWithoutUserInput
+  reviewSessions?: Prisma.ReviewSessionCreateNestedManyWithoutUserInput
+  collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
+  readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
+  contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
+}
+
+export type UserUncheckedCreateWithoutIdentitiesInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  nativeLanguage?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  settings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  words?: Prisma.UserWordUncheckedCreateNestedManyWithoutUserInput
+  reviewSessions?: Prisma.ReviewSessionUncheckedCreateNestedManyWithoutUserInput
+  collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
+  readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
+  contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
+}
+
+export type UserCreateOrConnectWithoutIdentitiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentitiesInput, Prisma.UserUncheckedCreateWithoutIdentitiesInput>
+}
+
+export type UserUpsertWithoutIdentitiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdentitiesInput, Prisma.UserUncheckedUpdateWithoutIdentitiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentitiesInput, Prisma.UserUncheckedCreateWithoutIdentitiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdentitiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdentitiesInput, Prisma.UserUncheckedUpdateWithoutIdentitiesInput>
+}
+
+export type UserUpdateWithoutIdentitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  words?: Prisma.UserWordUpdateManyWithoutUserNestedInput
+  reviewSessions?: Prisma.ReviewSessionUpdateManyWithoutUserNestedInput
+  collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
+  readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
+  contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdentitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  words?: Prisma.UserWordUncheckedUpdateManyWithoutUserNestedInput
+  reviewSessions?: Prisma.ReviewSessionUncheckedUpdateManyWithoutUserNestedInput
+  collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
+  readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
+  contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
+}
+
+export type UserCreateWithoutSessionsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  nativeLanguage?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  settings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  words?: Prisma.UserWordCreateNestedManyWithoutUserInput
+  reviewSessions?: Prisma.ReviewSessionCreateNestedManyWithoutUserInput
+  collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
+  readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
+  contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
+}
+
+export type UserUncheckedCreateWithoutSessionsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  nativeLanguage?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  settings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  words?: Prisma.UserWordUncheckedCreateNestedManyWithoutUserInput
+  reviewSessions?: Prisma.ReviewSessionUncheckedCreateNestedManyWithoutUserInput
+  collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
+  readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
+  contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
+}
+
+export type UserCreateOrConnectWithoutSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+}
+
+export type UserUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
+export type UserUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  words?: Prisma.UserWordUpdateManyWithoutUserNestedInput
+  reviewSessions?: Prisma.ReviewSessionUpdateManyWithoutUserNestedInput
+  collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
+  readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
+  contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  words?: Prisma.UserWordUncheckedUpdateManyWithoutUserNestedInput
+  reviewSessions?: Prisma.ReviewSessionUncheckedUpdateManyWithoutUserNestedInput
+  collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
+  readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
+  contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
+}
+
+export type UserCreateWithoutLinkedOidcLoginsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  nativeLanguage?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  settings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  words?: Prisma.UserWordCreateNestedManyWithoutUserInput
+  reviewSessions?: Prisma.ReviewSessionCreateNestedManyWithoutUserInput
+  collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
+  readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
+  contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLinkedOidcLoginsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  nativeLanguage?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  settings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  words?: Prisma.UserWordUncheckedCreateNestedManyWithoutUserInput
+  reviewSessions?: Prisma.ReviewSessionUncheckedCreateNestedManyWithoutUserInput
+  collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
+  readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
+  contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLinkedOidcLoginsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLinkedOidcLoginsInput, Prisma.UserUncheckedCreateWithoutLinkedOidcLoginsInput>
+}
+
+export type UserUpsertWithoutLinkedOidcLoginsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLinkedOidcLoginsInput, Prisma.UserUncheckedUpdateWithoutLinkedOidcLoginsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLinkedOidcLoginsInput, Prisma.UserUncheckedCreateWithoutLinkedOidcLoginsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLinkedOidcLoginsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLinkedOidcLoginsInput, Prisma.UserUncheckedUpdateWithoutLinkedOidcLoginsInput>
+}
+
+export type UserUpdateWithoutLinkedOidcLoginsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  words?: Prisma.UserWordUpdateManyWithoutUserNestedInput
+  reviewSessions?: Prisma.ReviewSessionUpdateManyWithoutUserNestedInput
+  collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
+  readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
+  contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLinkedOidcLoginsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  settings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  words?: Prisma.UserWordUncheckedUpdateManyWithoutUserNestedInput
+  reviewSessions?: Prisma.ReviewSessionUncheckedUpdateManyWithoutUserNestedInput
+  collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
+  readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
+  contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutSettingsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -512,12 +841,15 @@ export type UserCreateWithoutSettingsInput = {
   collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUncheckedCreateWithoutSettingsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -527,6 +859,9 @@ export type UserUncheckedCreateWithoutSettingsInput = {
   collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserCreateOrConnectWithoutSettingsInput = {
@@ -548,7 +883,7 @@ export type UserUpdateToOneWithWhereWithoutSettingsInput = {
 export type UserUpdateWithoutSettingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -558,12 +893,15 @@ export type UserUpdateWithoutSettingsInput = {
   collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -573,12 +911,15 @@ export type UserUncheckedUpdateWithoutSettingsInput = {
   collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserCreateWithoutContributionsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -588,12 +929,15 @@ export type UserCreateWithoutContributionsInput = {
   reviewSessions?: Prisma.ReviewSessionCreateNestedManyWithoutUserInput
   collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUncheckedCreateWithoutContributionsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -603,6 +947,9 @@ export type UserUncheckedCreateWithoutContributionsInput = {
   reviewSessions?: Prisma.ReviewSessionUncheckedCreateNestedManyWithoutUserInput
   collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserCreateOrConnectWithoutContributionsInput = {
@@ -624,7 +971,7 @@ export type UserUpdateToOneWithWhereWithoutContributionsInput = {
 export type UserUpdateWithoutContributionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -634,12 +981,15 @@ export type UserUpdateWithoutContributionsInput = {
   reviewSessions?: Prisma.ReviewSessionUpdateManyWithoutUserNestedInput
   collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutContributionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -649,12 +999,15 @@ export type UserUncheckedUpdateWithoutContributionsInput = {
   reviewSessions?: Prisma.ReviewSessionUncheckedUpdateManyWithoutUserNestedInput
   collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserCreateWithoutWordsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -664,12 +1017,15 @@ export type UserCreateWithoutWordsInput = {
   collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUncheckedCreateWithoutWordsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -679,6 +1035,9 @@ export type UserUncheckedCreateWithoutWordsInput = {
   collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserCreateOrConnectWithoutWordsInput = {
@@ -700,7 +1059,7 @@ export type UserUpdateToOneWithWhereWithoutWordsInput = {
 export type UserUpdateWithoutWordsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -710,12 +1069,15 @@ export type UserUpdateWithoutWordsInput = {
   collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWordsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -725,12 +1087,15 @@ export type UserUncheckedUpdateWithoutWordsInput = {
   collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserCreateWithoutReviewSessionsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -740,12 +1105,15 @@ export type UserCreateWithoutReviewSessionsInput = {
   collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewSessionsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -755,6 +1123,9 @@ export type UserUncheckedCreateWithoutReviewSessionsInput = {
   collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewSessionsInput = {
@@ -776,7 +1147,7 @@ export type UserUpdateToOneWithWhereWithoutReviewSessionsInput = {
 export type UserUpdateWithoutReviewSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -786,12 +1157,15 @@ export type UserUpdateWithoutReviewSessionsInput = {
   collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -801,12 +1175,15 @@ export type UserUncheckedUpdateWithoutReviewSessionsInput = {
   collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserCreateWithoutCollectionsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -816,12 +1193,15 @@ export type UserCreateWithoutCollectionsInput = {
   reviewSessions?: Prisma.ReviewSessionCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUncheckedCreateWithoutCollectionsInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -831,6 +1211,9 @@ export type UserUncheckedCreateWithoutCollectionsInput = {
   reviewSessions?: Prisma.ReviewSessionUncheckedCreateNestedManyWithoutUserInput
   readingSources?: Prisma.ReadingSourceUncheckedCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserCreateOrConnectWithoutCollectionsInput = {
@@ -852,7 +1235,7 @@ export type UserUpdateToOneWithWhereWithoutCollectionsInput = {
 export type UserUpdateWithoutCollectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -862,12 +1245,15 @@ export type UserUpdateWithoutCollectionsInput = {
   reviewSessions?: Prisma.ReviewSessionUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -877,12 +1263,15 @@ export type UserUncheckedUpdateWithoutCollectionsInput = {
   reviewSessions?: Prisma.ReviewSessionUncheckedUpdateManyWithoutUserNestedInput
   readingSources?: Prisma.ReadingSourceUncheckedUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserCreateWithoutReadingSourcesInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -892,12 +1281,15 @@ export type UserCreateWithoutReadingSourcesInput = {
   reviewSessions?: Prisma.ReviewSessionCreateNestedManyWithoutUserInput
   collections?: Prisma.WordCollectionCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserUncheckedCreateWithoutReadingSourcesInput = {
   id?: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   displayName?: string | null
   nativeLanguage?: string
   createdAt?: Date | string
@@ -907,6 +1299,9 @@ export type UserUncheckedCreateWithoutReadingSourcesInput = {
   reviewSessions?: Prisma.ReviewSessionUncheckedCreateNestedManyWithoutUserInput
   collections?: Prisma.WordCollectionUncheckedCreateNestedManyWithoutUserInput
   contributions?: Prisma.WordContributionUncheckedCreateNestedManyWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedCreateNestedManyWithoutLinkUserInput
 }
 
 export type UserCreateOrConnectWithoutReadingSourcesInput = {
@@ -928,7 +1323,7 @@ export type UserUpdateToOneWithWhereWithoutReadingSourcesInput = {
 export type UserUpdateWithoutReadingSourcesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -938,12 +1333,15 @@ export type UserUpdateWithoutReadingSourcesInput = {
   reviewSessions?: Prisma.ReviewSessionUpdateManyWithoutUserNestedInput
   collections?: Prisma.WordCollectionUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUpdateManyWithoutLinkUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReadingSourcesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -953,6 +1351,9 @@ export type UserUncheckedUpdateWithoutReadingSourcesInput = {
   reviewSessions?: Prisma.ReviewSessionUncheckedUpdateManyWithoutUserNestedInput
   collections?: Prisma.WordCollectionUncheckedUpdateManyWithoutUserNestedInput
   contributions?: Prisma.WordContributionUncheckedUpdateManyWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedOidcLogins?: Prisma.AuthOidcLoginUncheckedUpdateManyWithoutLinkUserNestedInput
 }
 
 
@@ -966,6 +1367,9 @@ export type UserCountOutputType = {
   collections: number
   readingSources: number
   contributions: number
+  identities: number
+  sessions: number
+  linkedOidcLogins: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -974,6 +1378,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   collections?: boolean | UserCountOutputTypeCountCollectionsArgs
   readingSources?: boolean | UserCountOutputTypeCountReadingSourcesArgs
   contributions?: boolean | UserCountOutputTypeCountContributionsArgs
+  identities?: boolean | UserCountOutputTypeCountIdentitiesArgs
+  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  linkedOidcLogins?: boolean | UserCountOutputTypeCountLinkedOidcLoginsArgs
 }
 
 /**
@@ -1021,6 +1428,27 @@ export type UserCountOutputTypeCountContributionsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.WordContributionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdentitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserIdentityWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuthSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLinkedOidcLoginsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuthOidcLoginWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1036,6 +1464,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   collections?: boolean | Prisma.User$collectionsArgs<ExtArgs>
   readingSources?: boolean | Prisma.User$readingSourcesArgs<ExtArgs>
   contributions?: boolean | Prisma.User$contributionsArgs<ExtArgs>
+  identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  linkedOidcLogins?: boolean | Prisma.User$linkedOidcLoginsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1077,6 +1508,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   collections?: boolean | Prisma.User$collectionsArgs<ExtArgs>
   readingSources?: boolean | Prisma.User$readingSourcesArgs<ExtArgs>
   contributions?: boolean | Prisma.User$contributionsArgs<ExtArgs>
+  identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  linkedOidcLogins?: boolean | Prisma.User$linkedOidcLoginsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1091,11 +1525,14 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     collections: Prisma.$WordCollectionPayload<ExtArgs>[]
     readingSources: Prisma.$ReadingSourcePayload<ExtArgs>[]
     contributions: Prisma.$WordContributionPayload<ExtArgs>[]
+    identities: Prisma.$UserIdentityPayload<ExtArgs>[]
+    sessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    linkedOidcLogins: Prisma.$AuthOidcLoginPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string
-    passwordHash: string
+    passwordHash: string | null
     displayName: string | null
     nativeLanguage: string
     createdAt: Date
@@ -1500,6 +1937,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   collections<T extends Prisma.User$collectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordCollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   readingSources<T extends Prisma.User$readingSourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$readingSourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReadingSourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contributions<T extends Prisma.User$contributionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$contributionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  identities<T extends Prisma.User$identitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  linkedOidcLogins<T extends Prisma.User$linkedOidcLoginsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$linkedOidcLoginsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthOidcLoginPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2065,6 +2505,78 @@ export type User$contributionsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.WordContributionScalarFieldEnum | Prisma.WordContributionScalarFieldEnum[]
+}
+
+/**
+ * User.identities
+ */
+export type User$identitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserIdentity
+   */
+  select?: Prisma.UserIdentitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserIdentity
+   */
+  omit?: Prisma.UserIdentityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIdentityInclude<ExtArgs> | null
+  where?: Prisma.UserIdentityWhereInput
+  orderBy?: Prisma.UserIdentityOrderByWithRelationInput | Prisma.UserIdentityOrderByWithRelationInput[]
+  cursor?: Prisma.UserIdentityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserIdentityScalarFieldEnum | Prisma.UserIdentityScalarFieldEnum[]
+}
+
+/**
+ * User.sessions
+ */
+export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuthSession
+   */
+  select?: Prisma.AuthSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuthSession
+   */
+  omit?: Prisma.AuthSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthSessionInclude<ExtArgs> | null
+  where?: Prisma.AuthSessionWhereInput
+  orderBy?: Prisma.AuthSessionOrderByWithRelationInput | Prisma.AuthSessionOrderByWithRelationInput[]
+  cursor?: Prisma.AuthSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * User.linkedOidcLogins
+ */
+export type User$linkedOidcLoginsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuthOidcLogin
+   */
+  select?: Prisma.AuthOidcLoginSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuthOidcLogin
+   */
+  omit?: Prisma.AuthOidcLoginOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthOidcLoginInclude<ExtArgs> | null
+  where?: Prisma.AuthOidcLoginWhereInput
+  orderBy?: Prisma.AuthOidcLoginOrderByWithRelationInput | Prisma.AuthOidcLoginOrderByWithRelationInput[]
+  cursor?: Prisma.AuthOidcLoginWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuthOidcLoginScalarFieldEnum | Prisma.AuthOidcLoginScalarFieldEnum[]
 }
 
 /**

@@ -9,6 +9,9 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/UserIdentity.js'
+export type * from './models/AuthSession.js'
+export type * from './models/AuthOidcLogin.js'
 export type * from './models/UserSettings.js'
 export type * from './models/Word.js'
 export type * from './models/WordTranslation.js'
