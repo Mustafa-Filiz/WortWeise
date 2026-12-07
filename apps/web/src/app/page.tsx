@@ -1,69 +1,154 @@
-import Image from "next/image";
+"use client";
+
+import { useState, type FormEvent } from "react";
 import styles from "./page.module.css";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+
+type ApiErrorResponse = {
+  error?: {
+    message?: string;
+  };
+};
+
 export default function Home() {
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMessage("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/auth/${isSignUp ? "sign-up" : "sign-in"}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            email,
+            password,
+            ...(isSignUp ? { displayName } : {}),
+          }),
+        },
+      );
+
+      if (!response.ok) {
+        const error = (await response.json()) as ApiErrorResponse;
+        setMessage(error.error?.message ?? "İşlem tamamlanamadı.");
+        return;
+      }
+
+      setMessage(
+        isSignUp ? "Hesabın oluşturuldu ve giriş yaptın." : "Giriş başarılı.",
+      );
+
+      // Sonraki adımda burayı uygulamanın ana sayfasına yönlendireceğiz.
+    } catch {
+      setMessage("Sunucuya bağlanılamadı. API adresini kontrol et.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  const googleLoginUrl = new URL(`${API_URL}/api/auth/oidc/google/login`);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <main className={styles.page}>
+      <section className={styles.card}>
+        <h1>{isSignUp ? "Hesap oluştur" : "Giriş yap"}</h1>
+        <p className={styles.description}>
+          WortWeise ile Almanca kelimelerini öğren.
+        </p>
+
+        <form className={styles.form} onSubmit={handleSubmit}>
+          {isSignUp && (
+            <label>
+              Adın
+              <input
+                autoComplete="name"
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                maxLength={100}
+              />
+            </label>
+          )}
+
+          <label>
+            E-posta
+            <input
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </label>
+
+          <label>
+            Şifre
+            <input
+              type="password"
+              autoComplete={isSignUp ? "new-password" : "current-password"}
+              minLength={isSignUp ? 12 : undefined}
+              maxLength={128}
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+            {isSignUp && (
+              <span className={styles.hint}>
+                Şifre en az 12 karakter olmalı.
+              </span>
+            )}
+          </label>
+
+          <button
+            className={styles.primaryButton}
+            type="submit"
+            disabled={isSubmitting}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            {isSubmitting
+              ? "İşleniyor..."
+              : isSignUp
+                ? "Hesap oluştur"
+                : "Giriş yap"}
+          </button>
+        </form>
+
+        {message && (
+          <p className={styles.message} role="status">
+            {message}
+          </p>
+        )}
+
+        <div className={styles.separator}>veya</div>
+
+        <a className={styles.googleButton} href={googleLoginUrl.toString()}>
+          Google ile devam et
+        </a>
+
+        <button
+          className={styles.switchButton}
+          type="button"
+          onClick={() => {
+            setIsSignUp((current) => !current);
+            setMessage("");
+          }}
+        >
+          {isSignUp
+            ? "Zaten hesabın var mı? Giriş yap"
+            : "Hesabın yok mu? Kayıt ol"}
+        </button>
+      </section>
+    </main>
   );
 }
