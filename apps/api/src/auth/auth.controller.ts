@@ -1,8 +1,18 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
 import { UnauthorizedException } from '../common/exceptions/index.js';
-import { Public, SignInService } from '@nestjs/authentication';
+import {
+  Authenticate,
+  CurrentUser,
+  Public,
+  SignInService,
+} from '@nestjs/authentication';
 import { CredentialsService } from './credentials.service.js';
 import { SignInDto, SignUpDto } from './auth.dto.js';
+import { UsersRepository } from '../users/users.repository.js';
+
+type AuthenticatedUser = NonNullable<
+  Awaited<ReturnType<UsersRepository['findById']>>
+>;
 
 @Public()
 @Controller('auth')
@@ -11,6 +21,12 @@ export class AuthController {
     private readonly credentials: CredentialsService,
     private readonly signInService: SignInService,
   ) {}
+
+  @Get('me')
+  @Authenticate()
+  getCurrentUser(@CurrentUser() user: AuthenticatedUser) {
+    return user;
+  }
 
   @Post('sign-up')
   async signUp(@Body() body: SignUpDto) {
