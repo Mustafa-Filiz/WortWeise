@@ -31,6 +31,10 @@ import { AuthModule } from './auth/auth.module.js';
         },
         oidc: {
           callbackUrl: `${config.get('APP_URL', { infer: true })}/api/auth/oidc/:provider/callback`,
+          redirectAfterLogin: new URL(
+            '/dashboard',
+            config.get('CORS_ORIGIN', { infer: true }),
+          ).toString(),
           providers: {
             google: google({
               clientId: config.get('GOOGLE_CLIENT_ID', { infer: true }),
@@ -43,6 +47,7 @@ import { AuthModule } from './auth/auth.module.js';
     HealthModule,
     PrismaModule,
     WordsModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [

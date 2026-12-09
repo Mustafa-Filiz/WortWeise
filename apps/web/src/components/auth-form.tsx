@@ -19,6 +19,8 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/components/auth-provider";
 
 type AuthMode = "sign-in" | "sign-up";
 
@@ -68,6 +70,9 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   const schema = useMemo(() => createAuthSchema(mode), [mode]);
 
+  const router = useRouter();
+  const { refresh } = useAuth();
+
   const form = useForm<AuthFormValues>({
     resolver: zodResolver(schema),
     mode: "onTouched",
@@ -106,6 +111,14 @@ export function AuthForm({ mode }: AuthFormProps) {
           message: "You are signed in.",
         });
       }
+
+      const user = await refresh();
+
+      if (!user) {
+        throw new Error("Your session could not be loaded. Please try again.");
+      }
+
+      router.replace("/dashboard");
     } catch (error) {
       setFeedback({
         type: "error",
