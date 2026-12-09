@@ -12,6 +12,7 @@ import { PrismaModule } from './database/prisma.module.js';
 import { WordsModule } from './words/words.module.js';
 import type { Environment } from './config/env.validation.js';
 import { AuthModule } from './auth/auth.module.js';
+import { UserWordsModule } from './user-words/user-words.module.js';
 
 @Module({
   imports: [
@@ -48,6 +49,7 @@ import { AuthModule } from './auth/auth.module.js';
     PrismaModule,
     WordsModule,
     AuthModule,
+    UserWordsModule,
   ],
   controllers: [AppController],
   providers: [
