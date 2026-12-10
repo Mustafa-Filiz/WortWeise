@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
-import { normalizeWord } from './word-normalization.js';
+import { normalizeWord } from '@wortweise/utils/words/normalize-word';
 import type { SearchWordsQueryDto } from './dto/search-words-query.dto.js';
 
 @Injectable()
