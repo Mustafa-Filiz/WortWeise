@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
 import { signOut } from "@/lib/auth-api";
 import { PageContainer } from "@/components/layouts/page-container";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Button } from "@wortweise/ui/components/button";
+import { Card, CardContent, CardHeader } from "@wortweise/ui/components/card";
 
 export default function DashboardPage() {
   const router = useRouter();

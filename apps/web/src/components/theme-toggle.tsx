@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@wortweise/ui/components/button";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();

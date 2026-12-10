@@ -8,13 +8,13 @@ import { z } from "zod";
 
 import { ApiError } from "@/lib/api-client";
 import { googleLoginUrl, signIn, signUp } from "@/lib/auth-api";
-import { Button } from "@/components/ui/button";
+import { Button } from "@wortweise/ui/components/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-} from "@/components/ui/card";
+  CardDescription,
+} from "@wortweise/ui/components/card";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";

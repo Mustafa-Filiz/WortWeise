@@ -1,0 +1,11 @@
+@import "@wortweise/ui/styles/globals.css";
+
+body {
+  width: 380px;
+  min-width: 380px;
+  margin: 0;
+}
+
+#root {
+  min-height: 200px;
+}

@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+        "@wortweise/ui/components": ["src/components"],
+        "@wortweise/ui/components/*": ["src/components/*"],
+        "@wortweise/ui/lib": ["src/lib"],
+        "@wortweise/ui/lib/*": ["src/lib/*"],
+        "@wortweise/ui/hooks": ["src/hooks"],
+        "@wortweise/ui/hooks/*": ["src/hooks/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules"]
+}
