@@ -15,3 +15,12 @@ export type WordSearchResult = {
     sourceType: string;
   }>;
 };
+
+export type LookupRequest = {
+  type: "LOOKUP_WORDS";
+  query: string;
+};
+
+export type LookupResponse =
+  | { ok: true; words: WordSearchResult[] }
+  | { ok: false; message: string };
