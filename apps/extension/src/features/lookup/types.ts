@@ -24,3 +24,10 @@ export type LookupRequest = {
 export type LookupResponse =
   | { ok: true; words: WordSearchResult[] }
   | { ok: false; message: string };
+
+export type AddUserWordRequest = {
+  type: "ADD_USER_WORD";
+  wordId: string;
+};
+
+export type AddUserWordResponse = { ok: true } | { ok: false; message: string };

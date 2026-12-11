@@ -5,9 +5,22 @@ import {
   CardHeader,
   CardTitle,
 } from "@wortweise/ui/components/card";
+import { Button } from "@wortweise/ui/components/button";
 import type { WordSearchResult } from "../types";
 
-export function WordResultCard({ word }: { word: WordSearchResult }) {
+type WordResultCardProps = {
+  word: WordSearchResult;
+  onSave?: () => void;
+  isSaving?: boolean;
+  isSaved?: boolean;
+};
+
+export function WordResultCard({
+  word,
+  onSave,
+  isSaving = false,
+  isSaved = false,
+}: WordResultCardProps) {
   return (
     <Card>
       <CardHeader>
@@ -40,6 +53,17 @@ export function WordResultCard({ word }: { word: WordSearchResult }) {
           <p className="text-sm text-muted-foreground">
             Plural: {word.pluralForm}
           </p>
+        )}
+
+        {onSave && (
+          <Button
+            type="button"
+            size="sm"
+            disabled={isSaving || isSaved}
+            onClick={onSave}
+          >
+            {isSaved ? "Added" : isSaving ? "Adding..." : "Add to vocabulary"}
+          </Button>
         )}
       </CardContent>
     </Card>
